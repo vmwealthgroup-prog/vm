@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="VM Algo - Algorithmic Trading, Quantitative Research, TradingView Indicators, Python Algo Development and Financial Technology Education in India.">
+<title>VM Algo | Trading Without Emotions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#070b14;
+  --navy2:#0f172a;
+  --blue:#1d4ed8;
+  --electric:#2563eb;
+  --white:#ffffff;
+  --light:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --green:#059669;
+  --red:#dc2626;
+  --mono:'JetBrains Mono',monospace;
+  --font:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--font);color:var(--text);background:white;line-height:1.65}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+.section{padding:90px 0}
+.light{background:var(--light)}
+.dark{background:var(--navy);color:white}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+.dark .eyebrow{color:#60a5fa}
+.section-title{font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-1.6px;font-weight:800;margin:12px 0}
+.section-desc{color:var(--muted);max-width:650px;font-size:15px}
+.dark .section-desc{color:#94a3b8}
+.center{text-align:center}
+.center .section-desc{margin:0 auto}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:7px;font-size:13px;font-weight:700;border:1px solid transparent;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:#1e40af}
+.btn-outline{border-color:#cbd5e1;color:var(--text);background:white}
+.btn-outline-dark{border-color:#334155;color:white;background:transparent}
+.btn-sm{padding:9px 14px;font-size:12px}
+.announcement{background:#1d4ed8;color:white;text-align:center;padding:9px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.announcement a{text-decoration:underline;margin-left:6px}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:38px;height:38px}
+.logo-name{font-size:19px;font-weight:900;letter-spacing:-1px}
+.logo-name span{color:var(--blue)}
+.logo-sub{font-size:8px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.nav-links{display:flex;align-items:center;gap:23px;font-size:12px;font-weight:650;color:#334155}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.mobile-toggle{display:none;background:none;border:0;font-size:25px}
+.hero{background:var(--navy);color:white;position:relative;overflow:hidden;padding:92px 0 80px}
+.hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:#1d4ed8;filter:blur(180px);opacity:.18;right:-150px;top:-220px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.2vw,62px);letter-spacing:-2.8px;line-height:1.1;margin:20px 0}
+.hero h1 span{color:#60a5fa}
+.hero-copy{color:#a8b5c8;font-size:15px;max-width:590px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
+.hero .btn-outline{background:transparent;color:white;border-color:#475569}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid #263348;padding-top:24px}
+.metric strong{display:block;font-family:var(--mono);font-size:23px;color:white}
+.metric span{font-size:10px;color:#94a3b8;display:block;margin-top:5px}
+.preview{background:#101a2b;border:1px solid #26364e;border-radius:14px;padding:18px;box-shadow:0 30px 80px #0005}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.preview-title{font-size:13px;font-weight:800}
+.live{font-size:9px;color:#34d399;background:#064e3b;padding:5px 9px;border-radius:20px;font-weight:800}
+.preview-card{background:#172438;border:1px solid #26364e;padding:16px;border-radius:9px;margin-top:11px}
+.preview-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.preview-label{font-size:10px;color:#94a3b8}
+.preview-value{font-size:13px;font-weight:700}
+.preview-market{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.market-mini{background:#0c1524;padding:12px;border-radius:7px}
+.market-mini strong{font-family:var(--mono);font-size:13px;display:block}
+.market-mini small{font-size:9px;color:#94a3b8}
+.progress{height:6px;background:#334155;border-radius:8px;overflow:hidden;margin:10px 0}
+.progress span{display:block;width:38%;height:100%;background:#10b981}
+.chart{width:100%;height:80px;margin-top:12px}
+.preview-foot{display:flex;justify-content:space-between;color:#94a3b8;font-size:9px;margin-top:10px}
+.trust{border-bottom:1px solid var(--border);padding:27px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;gap:20px;text-align:center}
+.trust-item{font-size:12px;font-weight:800;color:#64748b}
+.trust-item span{display:block;font-size:9px;color:#94a3b8;font-weight:500;margin-top:3px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:35px 0 22px}
+.pillar{border:1px solid var(--border);padding:18px 12px;border-radius:8px;text-align:left;background:white;color:var(--text);font-size:12px;font-weight:750;cursor:pointer}
+.pillar small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:5px}
+.pillar.active{background:var(--navy);color:white;border-color:var(--navy)}
+.pillar.active small{color:#94a3b8}
+.pillar-panel{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:35px;background:white;border:1px solid var(--border);border-radius:12px}
+.pillar-panel h3{font-size:24px;margin:10px 0}
+.pillar-panel p{color:var(--muted);font-size:13px}
+.feature-list{list-style:none;margin-top:20px}
+.feature-list li{font-size:13px;padding:8px 0;border-bottom:1px solid #f1f5f9}
+.feature-list li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.code-preview{background:#0b1220;color:#dbeafe;padding:23px;border-radius:9px;min-height:230px;font-family:var(--mono);font-size:11px;line-height:2;overflow:auto}
+.code-preview .blue{color:#60a5fa}
+.code-preview .green{color:#34d399}
+.code-preview .comment{color:#64748b}
+.products-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
+.filter{padding:9px 14px;border:1px solid var(--border);background:white;border-radius:30px;font-size:11px;font-weight:700;color:#475569}
+.filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product-card{background:white;border:1px solid var(--border);border-radius:10px;padding:23px;transition:.2s}
+.product-card:hover{box-shadow:0 12px 30px #0f172a0c;transform:translateY(-3px)}
+.card-icon{width:42px;height:42px;background:#eff6ff;color:var(--blue);border-radius:9px;display:grid;place-items:center;font-size:20px}
+.category{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:800;margin:18px 0 7px}
+.product-card h3{font-size:17px;margin-bottom:8px}
+.product-card p{font-size:12px;color:var(--muted);min-height:60px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}
+.tag{background:#f1f5f9;padding:5px 8px;border-radius:4px;font-size:9px;color:#475569;font-weight:700}
+.card-bottom{border-top:1px solid var(--border);padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}
+.text-link{color:var(--blue);cursor:pointer;background:none;border:0;font-weight:800;font-size:11px}
+.terminal{background:#080f1d;border:1px solid #24344c;border-radius:12px;padding:24px;color:white}
+.terminal-top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.terminal-title{font-size:16px;font-weight:800}
+.sim-label{font-size:9px;color:#fbbf24;background:#422006;padding:6px 9px;border-radius:20px;font-weight:800}
+.terminal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.terminal-stat{background:#111e30;border:1px solid #25364b;padding:17px;border-radius:8px}
+.terminal-stat small{color:#94a3b8;font-size:10px}
+.terminal-stat strong{display:block;font-family:var(--mono);font-size:19px;margin-top:8px}
+.terminal-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.terminal select{background:#172438;color:white;border:1px solid #334155;padding:10px;border-radius:6px;font-size:12px}
+.terminal-log{background:#0c1727;padding:14px;border-radius:7px;margin-top:18px;color:#94a3b8;font-family:var(--mono);font-size:10px;min-height:60px}
+.terminal-log p{margin:3px 0}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:35px}
+.compare{padding:30px;border:1px solid var(--border);border-radius:10px;background:white}
+.compare.good{border-color:#a7f3d0;background:#f0fdf4}
+.compare h3{font-size:17px;margin-bottom:15px}
+.compare ul{list-style:none}
+.compare li{padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569}
+.compare li:before{content:"—";margin-right:10px;color:#94a3b8}
+.good li:before{content:"✓";color:var(--green);font-weight:900}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.research-card{background:white;border:1px solid var(--border);padding:25px;border-radius:10px}
+.research-card h3{font-size:16px;margin-bottom:16px}
+.index-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
+.index-row strong{font-family:var(--mono)}
+.research-note{font-size:10px;color:var(--muted);margin-top:15px}
+.subscribe{background:var(--navy);color:white;border-radius:12px;padding:35px;display:flex;justify-content:space-between;gap:30px;align-items:center;margin-top:30px}
+.subscribe h3{font-size:21px}
+.subscribe p{color:#94a3b8;font-size:12px;margin-top:5px}
+.subscribe-form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input{padding:12px;border-radius:6px;border:1px solid #475569;background:#111e30;color:white;min-width:210px;font-size:12px}
+.academy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:35px}
+.academy-card{padding:23px;background:white;border:1px solid var(--border);border-radius:9px}
+.academy-card .level{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:1px}
+.academy-card h3{font-size:16px;margin:10px 0}
+.academy-card p{font-size:11px;color:var(--muted);margin-bottom:15px}
+.academy-card ul{padding-left:16px;color:#475569;font-size:11px}
+.internship{background:var(--navy);color:white;border-radius:13px;padding:45px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.internship p{color:#94a3b8;font-size:13px;margin:15px 0}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.track{background:#152238;padding:13px;border:1px solid #2c3c53;border-radius:6px;font-size:11px}
+.contact-form{background:white;color:var(--text);padding:24px;border-radius:10px}
+.contact-form h3{font-size:18px;margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:10px;font-weight:700;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:5px;padding:10px;font-size:11px;background:white}
+.form-group textarea{min-height:75px;resize:vertical}
+.form-message{font-size:11px;margin-top:12px;color:var(--green)}
+.footer{background:#070b14;color:white;padding:65px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}
+.footer p{font-size:11px;color:#94a3b8;margin-top:15px;max-width:240px}
+.footer h4{font-size:11px;margin-bottom:17px}
+.footer ul{list-style:none}
+.footer li{margin:10px 0;font-size:11px;color:#94a3b8}
+.footer a:hover{color:#60a5fa}
+.footer-bottom{border-top:1px solid #263348;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#64748b;font-size:10px}
+.disclosure{background:#0d1422;border-top:1px solid #263348;padding:20px 0;color:#94a3b8;font-size:10px;line-height:1.8}
+.modal{position:fixed;inset:0;background:#020617bb;z-index:300;display:none;place-items:center;padding:20px}
+.modal.show{display:grid}
+.modal-box{background:white;width:min(550px,100%);padding:30px;border-radius:12px;position:relative;max-height:85vh;overflow:auto}
+.modal-close{position:absolute;right:18px;top:12px;background:none;border:0;font-size:25px}
+.modal-box h2{font-size:23px;margin-bottom:10px}
+.modal-box p{font-size:13px;color:var(--muted);margin-bottom:15px}
+.modal-box ul{padding-left:20px;font-size:12px;color:#475569}
+.modal-box li{margin:8px 0}
+.toast{position:fixed;bottom:20px;right:20px;z-index:400;background:#0f172a;color:white;padding:14px 20px;border-radius:8px;font-size:12px;display:none;box-shadow:0 8px 30px #0003}
+.toast.show{display:block}
+@media(max-width:1000px){
+.nav-links{gap:12px;font-size:10px}
+.nav-actions .btn{font-size:10px;padding:10px}
+.hero-grid{gap:30px}
+.trust-grid{grid-template-columns:repeat(4,1fr)}
+.academy-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+.section{padding:65px 0}
+.nav{height:65px}
+.mobile-toggle{display:block}
+.nav-links{display:none;position:absolute;top:65px;left:0;width:100%;background:white;padding:22px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:19px}
+.nav-links.open{display:flex}
+.nav-actions .btn-outline{display:none}
+.hero{padding:65px 0}
+.hero-grid{grid-template-columns:1fr}
+.hero h1{font-size:43px}
+.metrics{grid-template-columns:repeat(2,1fr);gap:20px}
+.preview{max-width:520px}
+.trust-grid{grid-template-columns:repeat(2,1fr)}
+.pillars{grid-template-columns:repeat(2,1fr)}
+.pillar-panel{grid-template-columns:1fr;padding:23px}
+.cards{grid-template-columns:1fr 1fr}
+.products-head{display:block}
+.terminal-grid{grid-template-columns:1fr 1fr}
+.compare-grid,.research-grid{grid-template-columns:1fr}
+.subscribe{display:block}
+.subscribe-form{margin-top:20px}
+.internship{grid-template-columns:1fr;padding:27px}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+.hero h1{font-size:36px}
+.cards{grid-template-columns:1fr}
+.academy-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.track-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.terminal-grid{grid-template-columns:1fr 1fr}
+.hero-buttons .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+VM ALGO × RANVI TECHNOLOGIES
+<a href="#internship">Applications Open — Industry Project Internship Program →</a>
+</div>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">
+<svg class="logo-icon" viewBox="0 0 50 50" fill="none">
+<path d="M5 33L13 17L22 29L30 10L38 25L46 14" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 40H43" stroke="#0f172a" stroke-width="2"/>
+<rect x="14" y="5" width="4" height="10" rx="1" fill="#2563eb"/>
+<rect x="28" y="3" width="4" height="10" rx="1" fill="#2563eb"/>
+</svg>
+<div>
+<div class="logo-name">VM <span>ALGO</span></div>
+<div class="logo-sub">TRADING WITHOUT EMOTIONS</div>
+</div>
+</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#platform">Algo Platform</a>
+<a href="#strategies">Strategies</a>
+<a href="#academy">VM Academy</a>
+<a href="#research">Research Lab</a>
+<a href="#internship">Internships</a>
+<a href="#pricing">Pricing</a>
+</nav>
+
+<div class="nav-actions">
+<a class="btn btn-outline btn-sm" href="#terminal">Paper Login</a>
+<a class="btn btn-primary btn-sm" href="#contact">Get Started Free</a>
+<button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">ALGORITHMIC TRADING • QUANT RESEARCH • AUTOMATED EXECUTION</div>
+<h1>MASTER RULE-BASED TRADING.<br><span>AUTOMATE WITHOUT EMOTIONS.</span></h1>
+<p class="hero-copy">From institutional-style TradingView indicators and automated NSE/MCX broker execution to hands-on quantitative training — VM Algo brings research, technology, automation and trading education together in one integrated ecosystem.</p>
+
+<div class="hero-buttons">
+<a href="#terminal" class="btn btn-primary">Launch Paper Trading Terminal →</a>
+<a href="#academy" class="btn btn-outline">Explore Algo Academy</a>
+</div>
+
+<div class="metrics">
+<div class="metric"><strong>5+</strong><span>Broker integrations target</span></div>
+<div class="metric"><strong>15+</strong><span>Research systems target</span></div>
+<div class="metric"><strong>&lt;50ms</strong><span>Execution design target</span></div>
+<div class="metric"><strong>100%</strong><span>Rule-based risk framework</span></div>
+</div>
+<p style="font-size:9px;color:#64748b;margin-top:14px">Proposed development targets. Not independently verified operational performance.</p>
+</div>
+
+<div class="preview">
+<div class="preview-top">
+<div class="preview-title">VM ALGO / SYSTEM OVERVIEW</div>
+<div class="live">● PAPER MODE</div>
+</div>
+<div class="preview-card">
+<div class="preview-row">
+<div><div class="preview-label">EXECUTION ENGINE</div><div class="preview-value">Paper Environment</div></div>
+<span class="live">READY</span>
+</div>
+<div class="preview-market">
+<div class="market-mini"><small>NIFTY</small><strong>INDEX</strong><small>DEMO</small></div>
+<div class="market-mini"><small>BANKNIFTY</small><strong>INDEX</strong><small>DEMO</small></div>
+<div class="market-mini"><small>MCX</small><strong>FUTURES</strong><small>DEMO</small></div>
+</div>
+<div class="preview-row" style="margin-top:16px"><span class="preview-label">DAILY RISK UTILIZATION</span><span class="preview-value mono">38%</span></div>
+<div class="progress"><span></span></div>
+</div>
+
+<div class="preview-card">
+<div class="preview-row"><span class="preview-label">STRATEGY RESEARCH SNAPSHOT</span><span class="preview-label">SAMPLE DATA</span></div>
+<svg class="chart" viewBox="0 0 420 80" preserveAspectRatio="none">
+<path d="M0 68 L35 59 L65 65 L95 42 L125 50 L160 30 L190 41 L220 20 L255 33 L290 13 L320 24 L350 8 L385 16 L420 3" fill="none" stroke="#34d399" stroke-width="2.5"/>
+<path d="M0 68 L35 59 L65 65 L95 42 L125 50 L160 30 L190 41 L220 20 L255 33 L290 13 L320 24 L350 8 L385 16 L420 3 L420 80 L0 80Z" fill="#059669" opacity=".12"/>
+</svg>
+<div class="preview-foot"><span>Illustrative equity curve</span><span>Not actual returns</span></div>
+</div>
+
+<div class="preview-card">
+<div class="preview-row"><div class="preview-value">VM RESEARCH & ACADEMY</div><span class="live">LEARN</span></div>
+<div class="preview-row" style="margin-top:12px"><span class="preview-label">Daily NSE Market Brief</span><span>→</span></div>
+<div class="preview-row" style="margin-top:10px"><span class="preview-label">Pine Script & Python Curriculum</span><span>→</span></div>
+<div class="preview-row" style="margin-top:10px"><span class="preview-label">Quantitative Research</span><span>→</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TECHNOLOGY STRIP -->
+<section class="trust">
+<div class="container trust-grid">
+<div class="trust-item">ZERODHA<span>Kite ecosystem</span></div>
+<div class="trust-item">KOTAK NEO<span>Broker technology</span></div>
+<div class="trust-item">DHAN<span>Broker technology</span></div>
+<div class="trust-item">ANGEL ONE<span>Broker technology</span></div>
+<div class="trust-item">UPSTOX<span>Broker technology</span></div>
+<div class="trust-item">TRADINGVIEW<span>Charting platform</span></div>
+<div class="trust-item">PYTHON<span>Development stack</span></div>
+</div>
+</section>
+
+<!-- PLATFORM -->
+<section class="section light" id="platform">
+<div class="container">
+<div class="center">
+<div class="eyebrow">THE VM ALGO ECOSYSTEM</div>
+<h2 class="section-title">One Integrated Ecosystem for<br>Quantitative Traders</h2>
+<p class="section-desc">Technology, strategy research, automated execution and education — organized into four connected pillars.</p>
+</div>
+
+<div class="pillars">
+<button class="pillar active" data-tab="0">01 / Execution Terminal<small>Automated trading infrastructure</small></button>
+<button class="pillar" data-tab="1">02 / Indicators & Strategies<small>TradingView & quant systems</small></button>
+<button class="pillar" data-tab="2">03 / VM Academy<small>Learn and develop</small></button>
+<button class="pillar" data-tab="3">04 / Research Lab<small>Research and internships</small></button>
+</div>
+
+<div class="pillar-panel">
+<div>
+<div class="eyebrow" id="pillarEyebrow">01 / ALGO EXECUTION</div>
+<h3 id="pillarTitle">VM Algo Execution Terminal</h3>
+<p id="pillarDescription">Rule-based trading infrastructure designed to connect strategies, market data and broker execution with risk controls.</p>
+<ul class="feature-list" id="pillarFeatures">
+<li>Paper trading sandbox</li>
+<li>Broker API integration architecture</li>
+<li>Automated stop-loss management</li>
+<li>Daily maximum loss protection</li>
+<li>Emergency kill switch</li>
+<li>Order monitoring and reconciliation</li>
+</ul>
+<a href="#terminal" class="btn btn-primary" style="margin-top:23px">Explore Terminal →</a>
+</div>
+<div class="code-preview" id="pillarPreview">
+<span class="comment">// VM ALGO EXECUTION ENGINE</span><br>
+<span class="blue">SYSTEM</span> = "VM ALGO"<br>
+<span class="blue">MODE</span> = "PAPER"<br>
+<span class="blue">MARKET</span> = "NSE"<br>
+<span class="green">RISK_CONTROL</span> = ENABLED<br>
+<span class="green">MAX_DAILY_LOSS</span> = CONFIGURED<br>
+<span class="green">KILL_SWITCH</span> = ACTIVE<br><br>
+<span class="comment">// All sample settings are illustrative</span><br>
+<span class="blue">EXECUTION</span> = SIMULATED
+</div>
+</div>
+</div>
+</section>
+
+<!-- STRATEGIES -->
+<section class="section" id="strategies">
+<div class="container">
+<div class="products-head">
+<div>
+<div class="eyebrow">OUR PRODUCTS & PROGRAMS</div>
+<h2 class="section-title">Explore the VM Algo Ecosystem</h2>
+<p class="section-desc">Algorithmic trading products, indicators, education and development programs.</p>
+</div>
+<a href="#contact" class="btn btn-outline">Discuss a Product →</a>
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All</button>
+<button class="filter" data-filter="bot">Automated Bots</button>
+<button class="filter" data-filter="indicator">TradingView Indicators</button>
+<button class="filter" data-filter="course">Courses</button>
+<button class="filter" data-filter="internship">Internships</button>
+</div>
+
+<div class="cards" id="productGrid">
+<article class="product-card" data-category="bot">
+<div class="card-icon">⚙</div><div class="category">Automated Trading</div>
+<h3>VM ADX2 Algo System</h3>
+<p>Rule-based ADX/DI strategy architecture with paper trading and risk management capabilities.</p>
+<div class="tags"><span class="tag">NIFTY</span><span class="tag">BANKNIFTY</span><span class="tag">KOTAK NEO</span></div>
+<div class="card-bottom"><span>Development product</span><button class="text-link" data-detail="adx2">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="indicator">
+<div class="card-icon">◈</div><div class="category">TradingView Indicator</div>
+<h3>VM VIRA ALGO</h3>
+<p>Technical analysis framework combining trend confirmation, market structure and disciplined signals.</p>
+<div class="tags"><span class="tag">TRADINGVIEW</span><span class="tag">NSE</span></div>
+<div class="card-bottom"><span>Product inquiry</span><button class="text-link" data-detail="vira">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="indicator">
+<div class="card-icon">⌁</div><div class="category">TradingView Indicator</div>
+<h3>Nifty Institutional Scalper</h3>
+<p>Intraday research framework using VWAP, EMA, volume and momentum confirmation.</p>
+<div class="tags"><span class="tag">NIFTY</span><span class="tag">INTRADAY</span></div>
+<div class="card-bottom"><span>Research product</span><button class="text-link" data-detail="scalper">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="indicator">
+<div class="card-icon">◆</div><div class="category">Commodity Strategy</div>
+<h3>MCX Trend Engine</h3>
+<p>Trend and volatility research architecture for commodity market analysis.</p>
+<div class="tags"><span class="tag">MCX GOLD</span><span class="tag">MCX</span></div>
+<div class="card-bottom"><span>Research product</span><button class="text-link" data-detail="mcx">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="bot">
+<div class="card-icon">⌘</div><div class="category">Algo Technology</div>
+<h3>VM Algo Profit</h3>
+<p>Algorithmic trading product concept focused on systematic execution and configurable risk controls.</p>
+<div class="tags"><span class="tag">AUTOMATION</span><span class="tag">RISK ENGINE</span></div>
+<div class="card-bottom"><span>Development product</span><button class="text-link" data-detail="profit">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="course">
+<div class="card-icon">⌨</div><div class="category">Technical Education</div>
+<h3>Python Algo Development</h3>
+<p>Learn Python, trading APIs, backtesting, data processing and automated trading architecture.</p>
+<div class="tags"><span class="tag">PYTHON</span><span class="tag">FASTAPI</span></div>
+<div class="card-bottom"><span>Education program</span><button class="text-link" data-detail="python">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="course">
+<div class="card-icon">◫</div><div class="category">TradingView Education</div>
+<h3>Pine Script Masterclass</h3>
+<p>Learn to develop indicators, strategies, alerts and non-repainting trading systems.</p>
+<div class="tags"><span class="tag">PINE SCRIPT</span><span class="tag">V5/V6</span></div>
+<div class="card-bottom"><span>Education program</span><button class="text-link" data-detail="pine">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="course">
+<div class="card-icon">▤</div><div class="category">Quantitative Education</div>
+<h3>Quantitative Trading Program</h3>
+<p>Understand strategy research, statistical testing, backtesting and systematic trading.</p>
+<div class="tags"><span class="tag">QUANT</span><span class="tag">RESEARCH</span></div>
+<div class="card-bottom"><span>Education program</span><button class="text-link" data-detail="quant">View Details →</button></div>
+</article>
+
+<article class="product-card" data-category="internship">
+<div class="card-icon">⌬</div><div class="category">Industry Internship</div>
+<h3>VM Algo × Ranvi Technologies</h3>
+<p>Industry project exposure across Python, FastAPI, React, quantitative research and fintech.</p>
+<div class="tags"><span class="tag">PROJECTS</span><span class="tag">DEVELOPMENT</span></div>
+<div class="card-bottom"><span>Application program</span><button class="text-link" data-detail="intern">View Details →</button></div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- PAPER TERMINAL -->
+<section class="section dark" id="terminal">
+<div class="container">
+<div class="eyebrow">SIMULATED ENVIRONMENT</div>
+<h2 class="section-title">VM Algo Paper Trading Terminal</h2>
+<p class="section-desc">Explore the trading interface and risk-control workflow in a demonstration environment. No real broker orders are placed.</p>
+
+<div class="terminal" style="margin-top:32px">
+<div class="terminal-top">
+<div><div class="terminal-title">VM ALGO / TRADING ENGINE</div><div style="font-size:10px;color:#94a3b8;margin-top:5px">Account: DEMO PAPER ACCOUNT</div></div>
+<div class="sim-label">● SIMULATED MODE — NO LIVE ORDERS</div>
+</div>
+
+<div class="terminal-grid">
+<div class="terminal-stat"><small>Paper Account Balance</small><strong>₹1,00,000</strong></div>
+<div class="terminal-stat"><small>Available Margin</small><strong id="margin">₹1,00,000</strong></div>
+<div class="terminal-stat"><small>Daily P&L</small><strong id="pnl">₹0.00</strong></div>
+<div class="terminal-stat"><small>Open Positions</small><strong id="positions">0</strong></div>
+</div>
+
+<div class="terminal-controls">
+<select id="market">
+<option>NIFTY</option><option>BANKNIFTY</option><option>FINNIFTY</option><option>MCX GOLD</option>
+</select>
+<select id="strategy">
+<option>VM ADX2</option><option>VM VIRA ALGO</option><option>Nifty Scalper</option><option>MCX Trend Engine</option>
+</select>
+<select id="timeframe">
+<option>5 Minutes</option><option>15 Minutes</option><option>30 Minutes</option>
+</select>
+<button class="btn btn-primary btn-sm" id="startPaper">Start Paper Trading</button>
+<button class="btn btn-outline-dark btn-sm" id="stopPaper">Stop Strategy</button>
+<button class="btn btn-sm" style="background:#7f1d1d;color:white" id="killPaper">Emergency Stop</button>
+</div>
+
+<div class="terminal-log" id="terminalLog">
+<p>[SYSTEM] Paper trading environment initialized.</p>
+<p>[RISK] Simulated risk controls enabled.</p>
+<p>[STATUS] Waiting for user action.</p>
+</div>
+</div>
+<p style="font-size:10px;color:#64748b;margin-top:12px">All displayed account figures and terminal activity are illustrative. This preview is not connected to live market data or a broker.</p>
+</div>
+</section>
+
+<!-- DISCIPLINE -->
+<section class="section light">
+<div class="container">
+<div class="center">
+<div class="eyebrow">OUR RISK FRAMEWORK</div>
+<h2 class="section-title">From Emotional Decisions to<br>Rule-Based Execution</h2>
+<p class="section-desc">A systematic framework helps define trading behavior before market execution.</p>
+</div>
+<div class="compare-grid">
+<div class="compare">
+<h3>Emotional Manual Trading</h3>
+<ul>
+<li>Subjective entry decisions</li>
+<li>Inconsistent position sizing</li>
+<li>Emotion-driven exits</li>
+<li>Delayed execution decisions</li>
+<li>Inconsistent risk discipline</li>
+<li>Manual trade monitoring</li>
+</ul>
+</div>
+<div class="compare good">
+<h3>VM Algo Rule-Based Systems</h3>
+<ul>
+<li>Predefined entry confirmation</li>
+<li>Configurable position sizing</li>
+<li>Preconfigured stop-loss rules</li>
+<li>Systematic execution workflow</li>
+<li>Daily maximum loss protection</li>
+<li>Trade monitoring and reconciliation</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section" id="research">
+<div class="container">
+<div class="eyebrow">VM WEALTH RESEARCH & ANALYSIS</div>
+<h2 class="section-title">Daily NSE Market Intelligence</h2>
+<p class="section-desc">Indian Market Intelligence. Quantitative Perspective. Research-Driven Decisions.</p>
+
+<div class="research-grid">
+<div class="research-card">
+<h3>Indian Index Watch</h3>
+<div class="index-row"><span>NIFTY 50</span><strong>Data unavailable</strong></div>
+<div class="index-row"><span>BANK NIFTY</span><strong>Data unavailable</strong></div>
+<div class="index-row"><span>SENSEX</span><strong>Data unavailable</strong></div>
+<div class="index-row"><span>INDIA VIX</span><strong>Data unavailable</strong></div>
+<p class="research-note">Live market data is not connected. No fabricated prices are displayed.</p>
+</div>
+<div class="research-card">
+<h3>Institutional Research</h3>
+<div class="index-row"><span>FII Activity</span><strong>Awaiting data</strong></div>
+<div class="index-row"><span>DII Activity</span><strong>Awaiting data</strong></div>
+<div class="index-row"><span>Market Regime</span><strong>Awaiting data</strong></div>
+<div class="index-row"><span>Volatility Analysis</span><strong>Awaiting data</strong></div>
+<p class="research-note">Connect verified exchange or licensed data sources to activate this dashboard.</p>
+</div>
+<div class="research-card">
+<h3>Technical Research</h3>
+<div class="index-row"><span>VWAP Analysis</span><strong>Research</strong></div>
+<div class="index-row"><span>CPR Levels</span><strong>Research</strong></div>
+<div class="index-row"><span>ADX / DI</span><strong>Research</strong></div>
+<div class="index-row"><span>ATR Volatility</span><strong>Research</strong></div>
+</div>
+<div class="research-card">
+<h3>Market News & Events</h3>
+<div class="index-row"><span>RBI Policy</span><strong>Research</strong></div>
+<div class="index-row"><span>SEBI Circulars</span><strong>Research</strong></div>
+<div class="index-row"><span>NSE / BSE Filings</span><strong>Research</strong></div>
+<div class="index-row"><span>Corporate Earnings</span><strong>Research</strong></div>
+</div>
+</div>
+
+<div class="subscribe">
+<div>
+<h3>VM Wealth Daily Market Brief</h3>
+<p>Subscribe for Indian market research and educational updates.</p>
+</div>
+<form class="subscribe-form" id="subscribeForm">
+<input type="email" placeholder="Enter your email address" required>
+<button class="btn btn-primary">Subscribe →</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- ACADEMY -->
+<section class="section light" id="academy">
+<div class="container">
+<div class="center">
+<div class="eyebrow">VM ALGO ACADEMY</div>
+<h2 class="section-title">Learn. Research. Develop. Automate.</h2>
+<p class="section-desc">Structured educational pathways from market fundamentals to professional algo development.</p>
+</div>
+
+<div class="academy-grid">
+<div class="academy-card">
+<div class="level">LEVEL 01 / BEGINNER</div>
+<h3>Market Fundamentals</h3>
+<p>Build a foundation in Indian financial markets.</p>
+<ul><li>Stock Market Basics</li><li>Candlestick Analysis</li><li>Technical Analysis</li><li>Risk Management</li></ul>
+</div>
+<div class="academy-card">
+<div class="level">LEVEL 02 / INTERMEDIATE</div>
+<h3>Technical Systems</h3>
+<p>Understand indicators and systematic analysis.</p>
+<ul><li>EMA & VWAP</li><li>ADX & ATR</li><li>TradingView</li><li>Pine Script Basics</li></ul>
+</div>
+<div class="academy-card">
+<div class="level">LEVEL 03 / ADVANCED</div>
+<h3>Algo Development</h3>
+<p>Build and test algorithmic strategies.</p>
+<ul><li>Python Programming</li><li>Backtesting</li><li>Broker APIs</li><li>Automated Trading</li></ul>
+</div>
+<div class="academy-card">
+<div class="level">LEVEL 04 / PROFESSIONAL</div>
+<h3>Quant Technology</h3>
+<p>Understand scalable fintech architecture.</p>
+<ul><li>FastAPI Systems</li><li>Real-Time Data</li><li>Risk Engines</li><li>Quant Research</li></ul>
+</div>
+</div>
+<div class="center" style="margin-top:30px"><a href="#contact" class="btn btn-primary">Enquire About Courses →</a></div>
+</div>
+</section>
+
+<!-- INTERNSHIP -->
+<section class="section" id="internship">
+<div class="container">
+<div class="internship">
+<div>
+<div class="eyebrow">VM ALGO × RANVI TECHNOLOGIES</div>
+<h2 class="section-title">Industry Project Internship Program</h2>
+<p>Gain project-oriented exposure to fintech technology, algorithmic trading development, quantitative research and modern software engineering.</p>
+<div class="track-grid">
+<div class="track">Python Algo Development</div>
+<div class="track">FastAPI Backend</div>
+<div class="track">React / Next.js</div>
+<div class="track">Pine Script Development</div>
+<div class="track">Quantitative Research</div>
+<div class="track">AI / ML Applications</div>
+</div>
+</div>
+<div class="contact-form" id="application">
+<h3>Internship Enquiry</h3>
+<form id="internForm">
+<div class="form-grid">
+<div class="form-group"><label>Full Name *</label><input name="name" required placeholder="Your name"></div>
+<div class="form-group"><label>Email *</label><input name="email" type="email" required placeholder="Email address"></div>
+<div class="form-group"><label>Mobile Number *</label><input name="phone" required type="tel" placeholder="Mobile number"></div>
+<div class="form-group"><label>Education</label><input name="education" placeholder="Qualification"></div>
+</div>
+<div class="form-group"><label>Preferred Track *</label>
+<select name="track" required><option value="">Select track</option><option>Python Algo Development</option><option>FastAPI Backend</option><option>React / Next.js</option><option>Pine Script</option><option>Quantitative Research</option><option>AI / ML</option></select>
+</div>
+<div class="form-group"><label>Skills / Message</label><textarea name="message" placeholder="Tell us about your background and interests"></textarea></div>
+<div class="form-group"><label><input type="checkbox" required style="width:auto"> I consent to being contacted about this application.</label></div>
+<button class="btn btn-primary" style="width:100%">Submit Enquiry →</button>
+<div id="internMessage" class="form-message"></div>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="section light" id="pricing">
+<div class="container">
+<div class="center">
+<div class="eyebrow">VM ALGO SOLUTIONS</div>
+<h2 class="section-title">Choose Your Growth Path</h2>
+<p class="section-desc">Flexible pathways for learners, developers and traders interested in systematic technology.</p>
+</div>
+<div class="cards" style="margin-top:35px">
+<div class="product-card">
+<div class="category">01 / LEARN</div><h3>VM Academy</h3>
+<p>Structured training in financial markets, TradingView, Pine Script and Python.</p>
+<div class="tags"><span class="tag">COURSES</span><span class="tag">WORKSHOPS</span></div>
+<a href="#academy" class="btn btn-outline" style="width:100%">Explore Education →</a>
+</div>
+<div class="product-card">
+<div class="category">02 / BUILD</div><h3>Development & Research</h3>
+<p>Strategy development, backtesting, software architecture and project-based learning.</p>
+<div class="tags"><span class="tag">DEVELOPMENT</span><span class="tag">RESEARCH</span></div>
+<a href="#internship" class="btn btn-outline" style="width:100%">Explore Projects →</a>
+</div>
+<div class="product-card">
+<div class="category">03 / AUTOMATE</div><h3>Algo Software</h3>
+<p>Explore paper trading, trading automation infrastructure and risk management systems.</p>
+<div class="tags"><span class="tag">ALGO</span><span class="tag">PAPER TRADING</span></div>
+<a href="#terminal" class="btn btn-primary" style="width:100%">Explore Platform →</a>
+</div>
+</div>
+<p class="research-note center" style="margin-top:20px">Commercial pricing and product availability are subject to confirmation. Contact VM Algo for details.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<div class="container center">
+<div class="eyebrow">CONNECT WITH VM ALGO</div>
+<h2 class="section-title">Let's Build Your Algo Journey</h2>
+<p class="section-desc">Contact us for platform enquiries, algorithmic software, education, development and internship programs.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px">
+<a class="btn btn-primary" href="https://wa.me/916303089226?text=Hello%20VM%20Algo%2C%20I%20am%20interested%20in%20your%20services." target="_blank" rel="noopener">WhatsApp VM Algo →</a>
+<a class="btn btn-outline" href="mailto:vmwealthgroup@gmail.com">Email Us</a>
+</div>
+<p style="font-size:12px;color:#64748b;margin-top:25px">+91 6303089226 · vmwealthgroup@gmail.com · Hyderabad, India</p>
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="logo">
+<svg class="logo-icon" viewBox="0 0 50 50" fill="none">
+<path d="M5 33L13 17L22 29L30 10L38 25L46 14" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 40H43" stroke="white" stroke-width="2"/>
+</svg>
+<div><div class="logo-name">VM <span>ALGO</span></div><div class="logo-sub" style="color:#94a3b8">TRADING WITHOUT EMOTIONS</div></div>
+</div>
+<p>Algorithmic trading technology, quantitative research and financial education for Indian markets.</p>
+</div>
+<div><h4>PLATFORM</h4><ul><li><a href="#platform">Algo Execution</a></li><li><a href="#terminal">Paper Trading</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+<div><h4>STRATEGIES</h4><ul><li><a href="#strategies">Indicators</a></li><li><a href="#strategies">Automated Bots</a></li><li><a href="#research">Research</a></li></ul></div>
+<div><h4>EDUCATION</h4><ul><li><a href="#academy">VM Academy</a></li><li><a href="#internship">Internships</a></li><li><a href="#contact">Workshops</a></li></ul></div>
+<div><h4>COMPANY</h4><ul><li><a href="#home">About VM Algo</a></li><li><a href="#contact">Contact</a></li><li><a href="#disclosure">Risk Disclosure</a></li><li><a href="#disclosure">Privacy & Terms</a></li></ul></div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> VM ALGO. All rights reserved.</span>
+<span>Hyderabad, Telangana, India</span>
+<span>Technology • Research • Education</span>
+</div>
+</div>
+</footer>
+
+<section class="disclosure" id="disclosure">
+<div class="container">
+<strong>IMPORTANT MARKET RISK DISCLOSURE</strong><br>
+VM Algo provides algorithmic trading software, technology infrastructure, quantitative research tools and educational resources. Trading in securities and derivatives involves substantial risk, including possible loss of capital. Backtested and simulated performance does not guarantee future results. VM Algo does not guarantee profits or returns. VM Algo is not a SEBI-registered investment adviser unless expressly stated with valid registration details. This website does not provide personalized investment advice or guaranteed trading signals. Users must independently assess applicable SEBI, exchange and broker requirements. Legal disclosures must be reviewed against the actual business activities before commercial launch.
+</div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box">
+<button class="modal-close" id="modalClose" aria-label="Close">×</button>
+<div class="eyebrow">VM ALGO PRODUCT INFORMATION</div>
+<h2 id="modalTitle">Product</h2>
+<p id="modalDescription"></p>
+<ul id="modalFeatures"></ul>
+<a href="#contact" class="btn btn-primary" style="margin-top:20px" id="modalCTA">Enquire Now →</a>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* MOBILE NAVIGATION */
+const mobileToggle=document.getElementById('mobileToggle');
+const navLinks=document.getElementById('navLinks');
+mobileToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+  mobileToggle.textContent=navLinks.classList.contains('open')?'×':'☰';
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  mobileToggle.textContent='☰';
+}));
+
+/* ECOSYSTEM TABS */
+const pillarData=[
+{
+eyebrow:'01 / ALGO EXECUTION',
+title:'VM Algo Execution Terminal',
+description:'Rule-based trading infrastructure designed to connect strategies, market data and broker execution with risk controls.',
+features:['Paper trading sandbox','Broker API integration architecture','Automated stop-loss management','Daily maximum loss protection','Emergency kill switch','Order monitoring and reconciliation'],
+code:`<span class="comment">// VM ALGO EXECUTION ENGINE</span><br>
+<span class="blue">SYSTEM</span> = "VM ALGO"<br>
+<span class="blue">MODE</span> = "PAPER"<br>
+<span class="blue">MARKET</span> = "NSE"<br>
+<span class="green">RISK_CONTROL</span> = ENABLED<br>
+<span class="green">KILL_SWITCH</span> = ACTIVE<br><br>
+<span class="comment">// Demonstration only</span><br>
+<span class="blue">EXECUTION</span> = SIMULATED`
+},
+{
+eyebrow:'02 / STRATEGY RESEARCH',
+title:'Institutional Indicators & Strategies',
+description:'Systematic technical research using trend, volatility, price action and multi-timeframe confirmation.',
+features:['VM VIRA ALGO','Nifty Institutional Scalper','MCX Trend Engine','EMA / VWAP / CPR','ADX / DI / ATR','Pine Script v5 and v6'],
+code:`<span class="comment">// VM STRATEGY RESEARCH</span><br>
+<span class="blue">TREND</span> = EMA_CONFIRMATION<br>
+<span class="blue">MOMENTUM</span> = ADX_DI<br>
+<span class="blue">VOLATILITY</span> = ATR<br>
+<span class="green">CONFIRMATION</span> = VWAP<br>
+<span class="green">RISK</span> = CONFIGURABLE<br><br>
+<span class="comment">// Strategy preview</span><br>
+<span class="blue">SIGNAL</span> = RESEARCH_ONLY`
+},
+{
+eyebrow:'03 / EDUCATION',
+title:'VM Algo Academy',
+description:'Structured learning pathways for traders, developers and quantitative research enthusiasts.',
+features:['Indian stock market fundamentals','Technical analysis and risk management','Pine Script development','Python for algo trading','Strategy backtesting','Broker API architecture'],
+code:`<span class="comment">// VM ACADEMY CURRICULUM</span><br>
+<span class="blue">LEVEL 1</span> = MARKET_BASICS<br>
+<span class="blue">LEVEL 2</span> = TECHNICAL_ANALYSIS<br>
+<span class="blue">LEVEL 3</span> = PYTHON_ALGO<br>
+<span class="green">LEVEL 4</span> = QUANT_RESEARCH<br><br>
+<span class="comment">// Learn through structured projects</span><br>
+<span class="blue">MODE</span> = PRACTICAL_LEARNING`
+},
+{
+eyebrow:'04 / RESEARCH & DEVELOPMENT',
+title:'Industry Internship & Research Lab',
+description:'Project-based exposure to modern fintech engineering, trading technology and quantitative research.',
+features:['Python and FastAPI projects','React and Next.js development','Pine Script research','Quantitative analysis','AI/ML financial applications','Industry project internship'],
+code:`<span class="comment">// VM ALGO × RANVI TECHNOLOGIES</span><br>
+<span class="blue">TRACK 1</span> = PYTHON<br>
+<span class="blue">TRACK 2</span> = FASTAPI<br>
+<span class="blue">TRACK 3</span> = REACT<br>
+<span class="green">TRACK 4</span> = QUANT_RESEARCH<br><br>
+<span class="comment">// Project-based learning</span><br>
+<span class="blue">STATUS</span> = APPLICATIONS_OPEN`
+}
+];
+
+document.querySelectorAll('.pillar').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.pillar').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=pillarData[Number(btn.dataset.tab)];
+  document.getElementById('pillarEyebrow').textContent=d.eyebrow;
+  document.getElementById('pillarTitle').textContent=d.title;
+  document.getElementById('pillarDescription').textContent=d.description;
+  document.getElementById('pillarFeatures').innerHTML=d.features.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('pillarPreview').innerHTML=d.code;
+ });
+});
+
+/* PRODUCT FILTERS */
+document.querySelectorAll('.filter').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const filter=btn.dataset.filter;
+  document.querySelectorAll('.product-card').forEach(card=>{
+   card.style.display=(filter==='all'||card.dataset.category===filter)?'block':'none';
+  });
+ });
+});
+
+/* PRODUCT DETAILS */
+const products={
+adx2:{title:'VM ADX2 Algo System',description:'An ADX/DI-based algorithmic trading system designed for systematic index options research and paper execution.',features:['ADX and directional indicator conditions','ATR-based risk framework','Kotak Neo integration architecture','Paper-first execution design','Daily risk management','Broker connectivity subject to implementation']},
+vira:{title:'VM VIRA ALGO',description:'A TradingView-oriented technical analysis and systematic signal research product.',features:['Trend analysis','Multi-timeframe confirmation','Configurable indicators','TradingView alert architecture','Risk management framework']},
+scalper:{title:'Nifty Institutional Scalper',description:'An intraday strategy research concept focused on trend and momentum confluence.',features:['VWAP analysis','EMA confirmation','Volume analysis','Intraday framework','Risk-reward modelling']},
+mcx:{title:'MCX Trend Engine',description:'A commodity trend research system designed for structured technical analysis.',features:['Trend identification','Volatility analysis','ATR framework','Configurable parameters','Commodity market research']},
+profit:{title:'VM Algo Profit',description:'A developing algorithmic trading product concept focused on systematic execution and risk discipline.',features:['Automated trading architecture','Strategy configuration','Execution monitoring','Risk controls','Paper trading workflow']},
+python:{title:'Python Algo Development',description:'An educational program covering Python programming and algorithmic trading infrastructure.',features:['Python fundamentals','Market data processing','Backtesting','FastAPI','Broker APIs']},
+pine:{title:'Pine Script Masterclass',description:'A structured learning pathway for developing TradingView indicators and strategy scripts.',features:['Pine Script fundamentals','Indicator development','Strategy testing','Alerts and webhooks','Non-repainting principles']},
+quant:{title:'Quantitative Trading Program',description:'Learn the foundations of systematic strategy research and quantitative analysis.',features:['Hypothesis development','Statistical testing','Backtesting','Drawdown analysis','Strategy evaluation']},
+intern:{title:'VM Algo × Ranvi Technologies Internship',description:'Industry project-oriented learning across fintech technology and algorithmic trading development.',features:['Python development','FastAPI backend','React / Next.js','Quantitative research','Pine Script development','Project-based exposure']}
+};
+const modal=document.getElementById('productModal');
+document.querySelectorAll('[data-detail]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const p=products[btn.dataset.detail];
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalDescription').textContent=p.description;
+  document.getElementById('modalFeatures').innerHTML=p.features.map(f=>`<li>${f}</li>`).join('');
+  modal.classList.add('show');
+ });
+});
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('modalCTA').addEventListener('click',closeModal);
+
+/* PAPER TRADING SIMULATION */
+let paperRunning=false;
+let emergencyStopped=false;
+let simulatedPositions=0;
+let simulatedPnL=0;
+let paperTimer=null;
+
+function logMessage(message){
+ const log=document.getElementById('terminalLog');
+ const p=document.createElement('p');
+ p.textContent='['+new Date().toLocaleTimeString()+'] '+message;
+ log.prepend(p);
+ while(log.children.length>8)log.lastChild.remove();
+}
+function updatePaper(){
+ document.getElementById('positions').textContent=simulatedPositions;
+ document.getElementById('pnl').textContent='₹'+simulatedPnL.toFixed(2);
+ document.getElementById('margin').textContent='₹'+(100000-Math.max(0,simulatedPositions)*5000).toLocaleString('en-IN');
+}
+document.getElementById('startPaper').addEventListener('click',()=>{
+ if(emergencyStopped){logMessage('Emergency stop active. Reset required before restart.');return}
+ if(paperRunning){logMessage('Paper strategy is already running.');return}
+ paperRunning=true;
+ const market=document.getElementById('market').value;
+ const strategy=document.getElementById('strategy').value;
+ logMessage('SIMULATION STARTED: '+strategy+' / '+market);
+ logMessage('No broker connection. No real orders.');
+ paperTimer=setInterval(()=>{
+  if(!paperRunning)return;
+  logMessage('Simulated strategy monitoring: '+market);
+ },8000);
+});
+document.getElementById('stopPaper').addEventListener('click',()=>{
+ if(!paperRunning){logMessage('Strategy is already stopped.');return}
+ paperRunning=false;
+ clearInterval(paperTimer);
+ logMessage('Paper strategy stopped.');
+});
+document.getElementById('killPaper').addEventListener('click',()=>{
+ paperRunning=false;
+ emergencyStopped=true;
+ clearInterval(paperTimer);
+ logMessage('EMERGENCY STOP ACTIVATED. Simulation halted.');
+});
+updatePaper();
+
+/* FRONTEND FORM DEMONSTRATIONS */
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),3500);
+}
+document.getElementById('subscribeForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ showToast('Demo only: connect a mailing-list service to receive subscriptions.');
+ e.target.reset();
+});
+document.getElementById('internForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('internMessage').textContent='Demo form only. Connect a secure backend to receive and process applications.';
+ showToast('Demo submission completed. No application was transmitted.');
+ e.target.reset();
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
